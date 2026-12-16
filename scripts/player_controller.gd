@@ -1,13 +1,29 @@
 extends CharacterBody3D
 
 ## Lightweight placeholder controller for the first playable test.
-## Keyboard input is available in the editor; touch controls will be added next.
+## Keyboard movement is for editor testing; touch controls are the next task.
 
 @export var move_speed: float = 4.0
 @export var acceleration: float = 14.0
 @export var gravity: float = 9.8
 
-@onready var camera: Camera3D = $Camera3D
+func _ready() -> void:
+	_add_key_action("move_forward", KEY_W, KEY_UP)
+	_add_key_action("move_back", KEY_S, KEY_DOWN)
+	_add_key_action("move_left", KEY_A, KEY_LEFT)
+	_add_key_action("move_right", KEY_D, KEY_RIGHT)
+
+func _add_key_action(action_name: String, primary: Key, secondary: Key) -> void:
+	if not InputMap.has_action(action_name):
+		InputMap.add_action(action_name)
+	var event_primary := InputEventKey.new()
+	event_primary.physical_keycode = primary
+	if not InputMap.action_has_event(action_name, event_primary):
+		InputMap.action_add_event(action_name, event_primary)
+	var event_secondary := InputEventKey.new()
+	event_secondary.physical_keycode = secondary
+	if not InputMap.action_has_event(action_name, event_secondary):
+		InputMap.action_add_event(action_name, event_secondary)
 
 func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
