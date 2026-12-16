@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="2_mobile"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -67,3 +68,6 @@ offset_right = 850.0
 offset_bottom = 56.0
 theme_override_font_sizes/font_size = 22
 text = "MAD-EAST  |  Prototype 0.1  |  WASD / Arrow Keys to move"
+
+[node name="MobileControls" type="CanvasLayer" parent="."]
+script = ExtResource("2_mobile")
